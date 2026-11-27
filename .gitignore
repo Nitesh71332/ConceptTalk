@@ -1,0 +1,12 @@
+@"
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+dist/
+.next/
+.coverage
+.pytest_cache/
+"@ | Set-Content .gitignore
