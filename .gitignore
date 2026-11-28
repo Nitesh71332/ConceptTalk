@@ -1,12 +1,22 @@
-@"
+﻿# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Python
 .venv/
 venv/
 __pycache__/
-*.pyc
+*.py[cod]
+.pytest_cache/
+.coverage
+
+# Node
 node_modules/
 dist/
-.next/
-.coverage
-.pytest_cache/
-"@ | Set-Content .gitignore
+
+# Editors and operating systems
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
