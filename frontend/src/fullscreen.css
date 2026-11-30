@@ -1,0 +1,169 @@
+
+/* ==========================================================
+   CONCEPTTALK — GLOBAL FULL-WIDTH LAYOUT
+   Sky Pastel theme
+   ========================================================== */
+
+:root {
+  --ct-header-height: 76px;
+  --ct-voice-dock-height: 96px;
+  --ct-page-bg: #F7FAFF;
+}
+
+/* Reset browser sizing */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+body {
+  display: block !important;
+  width: 100% !important;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  background: var(--ct-page-bg);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 320px;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: clip;
+}
+
+/* The root App wrapper */
+#root > div {
+  display: flex;
+  flex-direction: column;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 !important;
+}
+
+/* Global navigation */
+#root > div > header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  flex: 0 0 auto;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+/* Alerts must also use the full available width */
+#root > div > [role="alert"] {
+  width: 100%;
+  max-width: none;
+}
+
+/* Main application area */
+#root main {
+  display: block;
+  flex: 1 0 auto;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* All application screens */
+#root main > section {
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0;
+  margin: 0 !important;
+  box-sizing: border-box;
+}
+
+/* Remove old centred page-card restrictions */
+#root main > section.mx-auto,
+#root main > section.max-w-7xl,
+#root main > section.max-w-6xl,
+#root main > section.max-w-5xl {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Welcome and Topic page backgrounds */
+#root main > section {
+  border-radius: 0 !important;
+}
+
+/* Keep inner content centred without shrinking the page */
+#root main > section > .ct-page-content {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+}
+
+/* Avoid horizontal overflow from decorative shapes */
+#root main,
+#root main > section {
+  overflow-x: clip;
+}
+
+/* Fixed voice dock */
+#root > div > footer {
+  width: 100% !important;
+  max-width: none !important;
+}
+
+/* Mobile layout */
+@media (max-width: 768px) {
+  :root {
+    --ct-header-height: 64px;
+    --ct-voice-dock-height: 112px;
+  }
+
+  #root main > section {
+    min-height: auto;
+  }
+}
+
+/* Smaller mobile screens */
+@media (max-width: 480px) {
+  html,
+  body,
+  #root {
+    width: 100%;
+    min-width: 320px;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -307,6 +307,11 @@ def test_conversation_uses_previous_history(client):
         "/api/conversation",
         json={
             "topic": "Binary Search",
+            "stage": "assessment",
+            "explanation": (
+                "Binary search works on a sorted array "
+                "and checks the middle element."
+            ),
             "message": "It divides the search range into two halves.",
             "history": [
                 {
@@ -335,16 +340,100 @@ def test_conversation_uses_previous_history(client):
     assert data["reply"]
 
 
-def test_conversation_final_review_ends_session(client):
+
+
+def test_conversation_finishes_only_after_three_questions(client):
+    explanation = (
+        "Binary search uses a sorted array, checks "
+        "the middle element and halves the search space."
+    )
+
+    # First assessment question has already been asked.
+    history = [
+        {
+            "role": "student",
+            "content": explanation,
+        },
+        {
+            "role": "tutor",
+            "content": "Why must the array be sorted?",
+        },
+    ]
+
+    # Answer question 1 -> receive question 2.
     response = client.post(
         "/api/conversation",
         json={
             "topic": "Binary Search",
+            "stage": "assessment",
+            "explanation": explanation,
+            "history": history,
             "message": (
-                "Binary search uses a sorted array, checks "
-                "the middle element and halves the search space."
+                "Sorting lets us know which half "
+                "can be safely discarded."
             ),
-            "is_final": True,
+        },
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["should_continue"] is True
+    assert data["done"] is False
+
+    history.extend([
+        {
+            "role": "student",
+            "content": (
+                "Sorting lets us know which half "
+                "can be safely discarded."
+            ),
+        },
+        {
+            "role": "tutor",
+            "content": data["reply"],
+        },
+    ])
+
+    # Answer question 2 -> receive question 3.
+    response = client.post(
+        "/api/conversation",
+        json={
+            "topic": "Binary Search",
+            "stage": "assessment",
+            "explanation": explanation,
+            "history": history,
+            "message": "It reduces the search space by half.",
+        },
+    )
+
+    assert response.status_code == 200
+    data = response.json()
+    assert data["should_continue"] is True
+    assert data["done"] is False
+
+    history.extend([
+        {
+            "role": "student",
+            "content": "It reduces the search space by half.",
+        },
+        {
+            "role": "tutor",
+            "content": data["reply"],
+        },
+    ])
+
+    # Answer question 3 -> session finishes and scorecard is generated.
+    response = client.post(
+        "/api/conversation",
+        json={
+            "topic": "Binary Search",
+            "stage": "assessment",
+            "explanation": explanation,
+            "history": history,
+            "message": (
+                "For a sorted list, we repeatedly check "
+                "the middle element and discard one half."
+            ),
         },
     )
 
@@ -352,10 +441,11 @@ def test_conversation_final_review_ends_session(client):
 
     data = response.json()
 
+    assert data["stage"] == "done"
+    assert data["done"] is True
     assert data["should_continue"] is False
+    assert data["scorecard"] is not None
     assert data["source"] == "demo"
-    assert data["learning_observations"]
-    assert data["reply"]
 
 
 def test_conversation_unknown_demo_topic_returns_400(client):
@@ -371,7 +461,7 @@ def test_conversation_unknown_demo_topic_returns_400(client):
     assert "Demo mode supports" in response.json()["detail"]
 
 
-def test_conversation_rejects_empty_message(client):
+def test_conversation_empty_message_asks_for_explanation(client):
     response = client.post(
         "/api/conversation",
         json={
@@ -380,7 +470,10 @@ def test_conversation_rejects_empty_message(client):
         },
     )
 
-    assert response.status_code == 422
+    assert response.status_code == 200
+    body = response.json()
+    assert body["stage"] == "explanation"
+    assert body["question_number"] == 0
 
 
 def test_conversation_rejects_invalid_message_role(client):

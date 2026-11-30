@@ -1,41 +1,252 @@
-# Pitch deck text (paste into Google Slides / Canva, then Export → PDF)
-Keep every point as real text on the slide (no screenshots of text). 5 to 7 slides is enough.
+# ConceptTalk – Pitch Deck
+
+**Learn by Teaching AI**
+
+*Voice-first learning that helps students understand concepts by explaining them.*
+
+**Hackathon:** Scaler × Wispr Flow – India Runs on Voice
+**Theme:** Inclusive Education
+
+---
 
 ## Slide 1 – ConceptTalk: Learn by Teaching AI
-Voice-first learning for India. Teach a topic out loud, find out what you really understand.
-Theme: Inclusive education · Built for Scaler × Wispr Flow, India Runs on Voice
 
-## Slide 2 – Problem and solution
-**Problem:** Students across India memorise definitions and formulas. They feel ready after reading or watching a lesson, then freeze in vivas, interviews and surprise questions because they cannot explain concepts in their own words. Tutors and mock vivas are scarce, especially in tier-2 and tier-3 cities, and many students think in Hinglish or Teluglish, not formal English.
-**Solution:** ConceptTalk is a voice-first “learn by teaching” loop: a 10-second refresher, the student teaches the topic aloud, an AI classmate asks 3 adaptive questions, and a scorecard shows what was understood, what is missing, and what to revise next. It scores concepts only, never accent, grammar or fluency.
+**Don't just memorize. Teach it. Understand it.**
 
-## Slide 3 – How it works (demo flow)
-1. Pick a topic and language (English, Hindi, Telugu, Mixed)
-2. Teach it by voice: Wispr Flow, the built-in mic, or typing, all into one box
-3. 3 follow-up questions, one at a time (hint, repeat, skip)
-4. Scorecard: correctness 40, completeness 30, reasoning 20, application 10, every lost point explained
-5. Explain again and watch the score improve; progress is saved on the device
-Everything can also be driven by voice commands (start, skip, repeat, hint, submit, show progress).
+A voice-first AI learning companion that helps students discover what they truly understand by teaching concepts to an AI classmate.
 
-## Slide 4 – Who it is for
-High-school students, college undergraduates and competitive-exam aspirants (JEE, NEET, placements, vivas). India has crores of students in this group. First focus: tier-2 and tier-3 cities, where tutor access is lowest.
-Pilot: 100 to 200 students from a few schools and colleges. Success targets: 70% complete 2 or more sessions, and an average +15 points (out of 100) on repeated topics.
+- Explain concepts in your own words.
+- Learn through adaptive questions.
+- Identify knowledge gaps and misconceptions.
+- Improve through personalized feedback.
 
-## Slide 5 – What it depends on (and what happens if it fails or gets costly)
-- **Browser speech recognition (Chrome):** free. Audio may be processed by the browser vendor. If it fails or is unavailable: Wispr Flow dictation or typing into the same box.
-- **Browser text-to-speech:** free. Every spoken line is also shown as text; mute at any time.
-- **LLM (Gemini via an adapter):** the main cost. If it becomes costly: switch to a cheaper or free-tier model through one adapter, limit sessions per day, cache refreshers. If it stops: labelled Demo mode keeps working.
-- **Wispr Flow:** optional input method (it types into our box; no direct API). The app works without it.
-- **Docker + FastAPI + React:** open-source, no licence cost.
-Privacy: history stays in the browser, deletable in one tap; no accounts, no stored keys; a notice appears before the mic is first used.
+**Built for multilingual learners across India.**
 
-## Slide 6 – Launch plan
-1. **Weeks 1 to 2:** pilot with 100 to 200 students through 3 to 5 colleges and coaching groups; teachers and campus clubs as early partners.
-2. **Weeks 3 to 6:** measure completion, score gain and confidence survey; teachers review a sample of AI scores; fix weak spots (languages, topics).
-3. **Months 2 to 6:** grow through WhatsApp study groups, college placement cells and student ambassadors; add viva mode and more languages.
-4. **Later:** desktop app with a global hotkey, teacher dashboards, and institution plans.
+---
 
-## Slide 7 – Risks and next steps
-**Main risk:** the AI may misjudge accents, mixed languages or technical terms. Mitigation: show what was heard and confirm unclear terms, score concepts only, explain every lost point, retry, and teacher review of sampled scores.
-**Finale plan:** concept map on the scorecard, strict viva mode, spaced-revision reminders, desktop global hotkey.
-Links: GitHub repo · YouTube demo
+## Slide 2 – The Problem and Our Solution
+
+### The Problem
+
+Students often memorize definitions, formulas and explanations without developing the ability to explain concepts independently.
+
+They may understand a lesson while watching it, but struggle when asked unexpected questions in:
+
+- College vivas and practical examinations.
+- Placement interviews.
+- Competitive examination preparation.
+- Classroom discussions.
+
+Access to individual tutoring and regular mock-viva practice is also limited for many students.
+
+Language can create another barrier. Many students naturally think and communicate using Hindi, Telugu, Hinglish or Teluglish rather than formal English.
+
+### Our Solution
+
+ConceptTalk turns learning into an interactive teaching experience.
+
+Instead of simply consuming information, students teach a topic to an AI classmate.
+
+The AI evaluates their explanation, asks follow-up questions, identifies knowledge gaps and provides a learning scorecard.
+
+**The goal: measure understanding of concepts, not speaking style.**
+
+---
+
+## Slide 3 – How ConceptTalk Works
+
+### A simple learning loop
+
+**1. Choose**
+
+Select a topic and preferred language.
+
+**2. Refresh**
+
+Review a short introductory refresher.
+
+**3. Teach**
+
+Explain the topic using:
+
+- Browser microphone.
+- Wispr Flow dictation.
+- Manual typing.
+
+**4. Interact**
+
+The AI evaluates the explanation and asks three follow-up questions, one at a time.
+
+Students can request hints, repeat questions or skip an answer.
+
+**5. Improve**
+
+Receive a scorecard with:
+
+| Evaluation Category | Weight |
+|---|---:|
+| Correctness | 40 |
+| Completeness | 30 |
+| Reasoning | 20 |
+| Application | 10 |
+| **Total** | **100** |
+
+The scorecard highlights covered concepts, missing concepts, possible misconceptions and revision recommendations.
+
+**6. Repeat**
+
+Explain the topic again and use the feedback to improve.
+
+---
+
+## Slide 4 – Target Users and Initial Pilot
+
+### Who are we building for?
+
+- High-school students.
+- College undergraduates.
+- Competitive-exam aspirants.
+- Students preparing for placements, interviews and vivas.
+
+### Initial focus
+
+Students in tier-2 and tier-3 cities who need accessible opportunities to practise explaining concepts.
+
+### Proposed pilot
+
+- Recruit 100–200 students through 3–5 colleges, schools or coaching groups.
+- Test learning sessions across selected academic topics.
+- Collect student feedback and teacher reviews.
+- Measure completion, confidence and repeated-topic performance.
+
+### Proposed success targets
+
+- At least 70% of pilot participants complete two or more learning sessions.
+- Aim for an average improvement of 15 points on repeated topics.
+
+*These are proposed pilot targets, not measured outcomes.*
+
+---
+
+## Slide 5 – Technology, Dependencies and Sustainability
+
+### Technology stack
+
+| Layer | Technology |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Python, FastAPI |
+| AI | Google Gemini |
+| Demo evaluation | Rule-based keyword matching |
+| Voice input | Browser speech recognition |
+| Optional dictation | Wispr Flow |
+| Speech output | Browser text-to-speech |
+| Deployment | Docker, Docker Compose, Nginx |
+
+### What if a dependency fails or becomes costly?
+
+**Browser speech recognition**
+
+If unavailable or inaccurate, students can use Wispr Flow or type their explanations.
+
+**Browser text-to-speech**
+
+Tutor responses remain visible as text, with speech output as an optional enhancement.
+
+**Gemini API**
+
+If unavailable or expensive, the application can run in clearly labelled Demo mode without an API key. Other providers can be explored through the provider adapter.
+
+**Wispr Flow**
+
+Optional dictation tool. The core application does not depend on a direct Wispr Flow API.
+
+**Infrastructure**
+
+Docker, React, FastAPI and Nginx support reproducible deployment using open-source technologies.
+
+### Privacy
+
+- No account is required in the current MVP.
+- Session and learning history are stored in browser localStorage.
+- Gemini credentials stay on the backend.
+- Microphone use requires browser permission.
+- AI mode sends submitted learning content to the Gemini service.
+
+---
+
+## Slide 6 – Launch and Growth Plan
+
+### Phase 1: Initial pilot – Weeks 1–2
+
+- Recruit 100–200 students.
+- Partner with 3–5 colleges, schools or coaching groups.
+- Test selected topics and language combinations.
+- Gather usability feedback.
+
+### Phase 2: Evaluation – Weeks 3–6
+
+- Measure session completion and repeated-topic score changes.
+- Collect student confidence surveys.
+- Ask teachers to review a sample of evaluations.
+- Improve weak topics and language support.
+
+### Phase 3: Expansion – Months 2–6
+
+- Reach more students through college clubs and placement cells.
+- Encourage peer learning and student ambassadors.
+- Expand the supported topic library.
+- Improve regional-language interaction.
+
+### Longer-term opportunities
+
+- Dedicated viva and interview practice.
+- Teacher dashboards.
+- Spaced-revision reminders.
+- Institutional education partnerships.
+- Desktop application with global voice shortcuts.
+
+---
+
+## Slide 7 – Risks, Differentiation and Next Steps
+
+### Main risks
+
+**Speech recognition and mixed-language accuracy**
+
+Technical terms, accents and code-switching may cause recognition errors.
+
+**AI evaluation quality**
+
+AI-generated feedback may occasionally be incorrect or incomplete.
+
+**API cost and availability**
+
+Dependence on an external AI provider may affect operating costs and availability.
+
+### Mitigation
+
+- Show the recognized text so students can review it.
+- Allow typing and optional Wispr Flow dictation.
+- Use a clearly labelled Demo mode when Gemini is unavailable.
+- Validate scorecard categories and recalculate the final score on the backend.
+- Make evaluation limitations visible and encourage review of important feedback.
+
+### What makes ConceptTalk different?
+
+It changes the student's role from a passive learner to an active teacher.
+
+The student must explain, reason, answer questions and identify what they still need to learn.
+
+### What's next?
+
+- Visual concept maps.
+- Strict viva practice mode.
+- Spaced-revision reminders.
+- More Indian languages.
+- Teacher and institutional tools.
+
+**ConceptTalk – Learn it. Teach it. Understand it.**
+
+**GitHub:** [Insert your repository URL]
+**Demo:** [Insert your YouTube video URL]

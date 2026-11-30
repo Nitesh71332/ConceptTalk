@@ -1,0 +1,265 @@
+
+/* =========================================================
+   CONCEPTTALK — SKY PASTEL MOTION SYSTEM
+   Keep animations subtle, accessible and consistent.
+   ========================================================= */
+
+:root {
+  --ct-motion-fast: 160ms;
+  --ct-motion-normal: 260ms;
+  --ct-motion-slow: 420ms;
+
+  --ct-ease: cubic-bezier(0.2, 0.75, 0.25, 1);
+  --ct-shadow-soft: 0 12px 35px rgba(56, 189, 248, 0.10);
+  --ct-shadow-card: 0 8px 28px rgba(37, 52, 92, 0.07);
+}
+
+/* Page and panel entrances */
+
+@keyframes ct-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ct-fade-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ct-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes ct-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes ct-pulse-soft {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.18);
+  }
+
+  50% {
+    opacity: 0.82;
+    box-shadow: 0 0 0 7px rgba(56, 189, 248, 0);
+  }
+}
+
+@keyframes ct-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ct-gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Reusable animation classes */
+
+.ct-fade-up {
+  animation: ct-fade-up var(--ct-motion-normal) var(--ct-ease) both;
+}
+
+.ct-fade-in {
+  animation: ct-fade-in var(--ct-motion-normal) ease both;
+}
+
+.ct-scale-in {
+  animation: ct-scale-in var(--ct-motion-normal) var(--ct-ease) both;
+}
+
+.ct-float {
+  animation: ct-float 5s ease-in-out infinite;
+}
+
+.ct-pulse-soft {
+  animation: ct-pulse-soft 2.2s ease-in-out infinite;
+}
+
+.ct-orbit {
+  animation: ct-orbit 18s linear infinite;
+}
+
+.ct-gradient-motion {
+  background-size: 200% 200%;
+  animation: ct-gradient-shift 9s ease infinite;
+}
+
+/* Small stagger for lists and cards */
+
+.ct-stagger > * {
+  animation: ct-fade-up var(--ct-motion-normal) var(--ct-ease) both;
+}
+
+.ct-stagger > *:nth-child(1) {
+  animation-delay: 30ms;
+}
+
+.ct-stagger > *:nth-child(2) {
+  animation-delay: 70ms;
+}
+
+.ct-stagger > *:nth-child(3) {
+  animation-delay: 110ms;
+}
+
+.ct-stagger > *:nth-child(4) {
+  animation-delay: 150ms;
+}
+
+.ct-stagger > *:nth-child(5) {
+  animation-delay: 190ms;
+}
+
+.ct-stagger > *:nth-child(n + 6) {
+  animation-delay: 220ms;
+}
+
+/* Card and button interaction */
+
+.ct-card {
+  border: 1px solid rgba(186, 230, 253, 0.8);
+  border-radius: 1.25rem;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: var(--ct-shadow-card);
+  transition:
+    transform var(--ct-motion-fast) var(--ct-ease),
+    box-shadow var(--ct-motion-fast) ease,
+    border-color var(--ct-motion-fast) ease;
+}
+
+.ct-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(125, 211, 252, 0.9);
+  box-shadow: var(--ct-shadow-soft);
+}
+
+.ct-interactive {
+  transition:
+    transform var(--ct-motion-fast) var(--ct-ease),
+    box-shadow var(--ct-motion-fast) ease,
+    background-color var(--ct-motion-fast) ease;
+}
+
+.ct-interactive:hover {
+  transform: translateY(-1px);
+}
+
+.ct-interactive:active {
+  transform: translateY(0) scale(0.985);
+}
+
+/* Pastel surface helpers */
+
+.ct-surface-sky {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(224, 242, 254, 0.95),
+      rgba(240, 249, 255, 0.92)
+    );
+}
+
+.ct-surface-lavender {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(237, 233, 254, 0.9),
+      rgba(250, 245, 255, 0.95)
+    );
+}
+
+.ct-surface-mint {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(220, 252, 231, 0.88),
+      rgba(240, 253, 244, 0.95)
+    );
+}
+
+.ct-surface-cyan {
+  background:
+    linear-gradient(
+      145deg,
+      rgba(207, 250, 254, 0.9),
+      rgba(236, 254, 255, 0.95)
+    );
+}
+
+/* Focus visibility */
+
+.ct-focus:focus-visible,
+.ct-focus button:focus-visible,
+.ct-focus a:focus-visible,
+.ct-focus input:focus-visible,
+.ct-focus textarea:focus-visible {
+  outline: 3px solid rgba(56, 189, 248, 0.65);
+  outline-offset: 3px;
+}
+
+/* Respect safe areas on mobile */
+
+.ct-safe-bottom {
+  padding-bottom: max(1rem, env(safe-area-inset-bottom));
+}
+
+/* Do not animate elements when the user requests reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .ct-card:hover,
+  .ct-interactive:hover,
+  .ct-interactive:active {
+    transform: none !important;
+  }
+}

@@ -15,7 +15,7 @@ TOPICS = [
         "concepts": [
             {"name": "Array must be sorted", "kind": "core", "kw": ["sorted", "sort kiya", "in order", "ascending", "order mein"]},
             {"name": "Compare with the middle element", "kind": "core", "kw": ["middle", "mid element", "mid point", "midpoint", "beech", "madhya"]},
-            {"name": "Halving the search space", "kind": "core", "kw": ["half", "halve", "divide", "two parts", "aadha", "aadhe", "adha"]},
+            {"name": "Halving the search space", "kind": "core", "kw": ["half", "halve", "halving", "divide", "dividing", "two parts", "aadha", "aadhe", "adha"]},
             {"name": "Time complexity O(log n)", "kind": "reasoning", "kw": ["log n", "logn", "o(log", "logarithm"]},
             {"name": "Why sorting lets us discard half", "kind": "reasoning", "kw": ["not sorted&fail", "unsorted&fail", "not sorted&wrong", "unsorted&wrong", "cannot discard", "can't discard", "ignore half", "discard half", "eliminate half", "isliye&sorted"]},
             {"name": "Real-life example", "kind": "application", "kw": ["dictionary", "phone book", "phonebook", "contacts", "guess the number", "number guessing", "library"]},

@@ -21,40 +21,52 @@ from ..schemas import (
     ScoreRequest,
     TopicRequest,
 )
+from ..services.conversation import run_turn
 
 
-router = APIRouter(prefix="/api")
+router = APIRouter(prefix="/api", tags=["ConceptTalk"])
 
 
-def _guard(fn):
+def _execute(fn):
+    """Translate expected service errors into consistent HTTP responses."""
     try:
         return fn()
+
     except UnsupportedTopic as exc:
         raise HTTPException(
             status_code=400,
             detail=str(exc),
         ) from exc
+
     except ProviderError as exc:
         raise HTTPException(
-            status_code=502,
+            status_code=503,
+            detail=str(exc),
+        ) from exc
+
+    except ValueError as exc:
+        raise HTTPException(
+            status_code=400,
             detail=str(exc),
         ) from exc
 
 
 @router.get("/health", response_model=HealthResponse)
-def health(p: LLMProvider = Depends(get_provider)):
-    demo = p.source == "demo"
+def health(
+    provider: LLMProvider = Depends(get_provider),
+):
+    is_demo = provider.source == "demo"
 
     return HealthResponse(
         status="ok",
-        mode=p.source,
-        provider=p.name,
+        mode=provider.source,
+        provider=provider.name,
         demo_topics=demo_topic_titles(),
         message=(
-            "AI key not set - running in labelled Demo mode "
-            "(preset topics, keyword scoring)."
-            if demo
-            else f"AI mode ({p.name})."
+            "Running in Demo mode. Preset topics and keyword-based "
+            "evaluation are used; results are not AI judgements."
+            if is_demo
+            else f"Running with the {provider.name} AI provider."
         ),
     )
 
@@ -62,33 +74,33 @@ def health(p: LLMProvider = Depends(get_provider)):
 @router.post("/teach", response_model=LessonResponse)
 def teach(
     req: TopicRequest,
-    p: LLMProvider = Depends(get_provider),
+    provider: LLMProvider = Depends(get_provider),
 ):
-    return _guard(lambda: p.lesson(req))
+    return _execute(lambda: provider.lesson(req))
 
 
 @router.post("/question", response_model=QuestionResponse)
 def question(
     req: QuestionRequest,
-    p: LLMProvider = Depends(get_provider),
+    provider: LLMProvider = Depends(get_provider),
 ):
-    return _guard(lambda: p.question(req))
+    return _execute(lambda: provider.question(req))
 
 
 @router.post("/score", response_model=Scorecard)
 def score(
     req: ScoreRequest,
-    p: LLMProvider = Depends(get_provider),
+    provider: LLMProvider = Depends(get_provider),
 ):
-    return _guard(lambda: p.score(req))
+    return _execute(lambda: provider.score(req))
 
 
 @router.post("/recommend", response_model=RecommendResponse)
 def recommend(
     req: RecommendRequest,
-    p: LLMProvider = Depends(get_provider),
+    provider: LLMProvider = Depends(get_provider),
 ):
-    return _guard(lambda: p.recommend(req))
+    return _execute(lambda: provider.recommend(req))
 
 
 @router.post(
@@ -97,6 +109,7 @@ def recommend(
 )
 def conversation(
     req: ConversationRequest,
-    p: LLMProvider = Depends(get_provider),
+    provider: LLMProvider = Depends(get_provider),
 ):
-    return _guard(lambda: p.converse(req))
+    """Process one turn of the explanation or assessment workflow."""
+    return _execute(lambda: run_turn(provider, req))

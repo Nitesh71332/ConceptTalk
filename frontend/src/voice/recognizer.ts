@@ -1,13 +1,27 @@
 import { vsm } from './VoiceStateMachine'
 
 /* eslint-disable @typescript-eslint/no-explicit-any */
-const Ctor: any = typeof window !== 'undefined' ? (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition : undefined
+
+const Ctor: any =
+  typeof window !== 'undefined'
+    ? (window as any).SpeechRecognition ||
+      (window as any).webkitSpeechRecognition
+    : undefined
+
 export const speechSupported = () => !!Ctor
 
-export const LANG_CODE = { English: 'en-IN', Hindi: 'hi-IN', Telugu: 'te-IN', Mixed: 'en-IN' } as const
+export const LANG_CODE = {
+  English: 'en-IN',
+  Hindi: 'hi-IN',
+  Telugu: 'te-IN',
+  Mixed: 'en-IN',
+  Hinglish: 'hi-IN',
+  Teluglish: 'te-IN',
+} as const
 
 let active: Recognizer | null = null
-/** Only one recogniser at a time: prevents duplicate recordings. */
+
+/** Only one recogniser at a time. */
 export const stopActive = () => active?.stop()
 
 interface Callbacks {
@@ -18,37 +32,144 @@ interface Callbacks {
 }
 
 export class Recognizer {
-  private r: any
-  constructor(private lang: string, private cb: Callbacks) {}
+  private r: any = null
+  private stopped = false
+  private ended = false
+
+  constructor(
+    private lang: string,
+    private cb: Callbacks,
+  ) {}
 
   start() {
+    if (!Ctor) {
+      this.cb.onError('not-supported')
+      this.cb.onEnd()
+      return
+    }
+
     stopActive()
-    const r = new Ctor()
+
+    let r: any
+
+    try {
+      r = new Ctor()
+    } catch {
+      this.cb.onError('start-failed')
+      this.cb.onEnd()
+      return
+    }
+
+    this.r = r
+    this.stopped = false
+    this.ended = false
+
     r.lang = this.lang
     r.continuous = this.cb.continuous
     r.interimResults = true
     r.maxAlternatives = 1
-    // The recording indicator turns on ONLY when the browser confirms the mic is live.
-    r.onstart = () => { vsm.setPermission('granted'); vsm.send('LISTEN') }
+
+    r.onstart = () => {
+      vsm.setPermission('granted')
+      vsm.send('LISTEN')
+    }
+
+    // Keep every finished sentence ourselves. The browser only sends the
+    // newest part after a pause, so without this only the LAST sentence stayed.
+    let committed = ''
+    let lastFinal = ''
+
     r.onresult = (e: any) => {
-      let text = '', conf = 1, final = false
-      for (let i = 0; i < e.results.length; i++) {
-        const res = e.results[i]
-        text += res[0].transcript + ' '
-        final = res.isFinal
-        if (res.isFinal && res[0].confidence) conf = Math.min(conf, res[0].confidence)
+      let interim = ''
+      let confidence = 1
+      let hasFinal = false
+
+      for (let i = e.resultIndex; i < e.results.length; i++) {
+        const result = e.results[i]
+        const alternative = result[0]
+        if (!alternative) continue
+
+        const piece = String(alternative.transcript || '').trim()
+        if (!piece) continue
+
+        if (result.isFinal) {
+          // Android Chrome repeats the previous sentence inside the new one.
+          if (lastFinal && piece.toLowerCase().startsWith(lastFinal.toLowerCase())) {
+            committed = committed.slice(0, committed.length - lastFinal.length).trim()
+          }
+          committed = (committed + ' ' + piece).trim()
+          lastFinal = piece
+          hasFinal = true
+
+          if (alternative.confidence > 0) {
+            confidence = Math.min(confidence, alternative.confidence)
+          }
+        } else {
+          interim += piece + ' '
+        }
       }
-      this.cb.onText(text.trim(), conf, final)
+
+      const text = (committed + ' ' + interim).trim()
+
+      if (text) {
+        this.cb.onText(text, confidence, hasFinal && !interim.trim())
+      }
     }
+
     r.onerror = (e: any) => {
-      if (e.error === 'not-allowed' || e.error === 'service-not-allowed') vsm.setPermission('denied')
-      this.cb.onError(e.error)
+      if (
+        e.error === 'not-allowed' ||
+        e.error === 'service-not-allowed'
+      ) {
+        vsm.setPermission('denied')
+      }
+
+      this.cb.onError(e.error || 'unknown-error')
     }
-    r.onend = () => { if (active === this) active = null; this.cb.onEnd() }
-    this.r = r
+
+    r.onend = () => {
+      if (active === this) active = null
+      this.finish()
+    }
+
     active = this
-    try { r.start() } catch { this.cb.onError('start-failed') }
+
+    try {
+      r.start()
+    } catch {
+      if (active === this) active = null
+
+      this.cb.onError('start-failed')
+      this.finish()
+    }
   }
 
-  stop() { try { this.r?.stop() } catch { /* already stopped */ } }
+  /** Call onEnd exactly once. */
+  private finish() {
+    if (this.ended) return
+    this.ended = true
+    this.cb.onEnd()
+  }
+
+  stop() {
+    if (this.stopped) return
+    this.stopped = true
+
+    try {
+      this.r?.stop()
+    } catch {
+      // Recognition may already have stopped.
+    }
+
+    // Update the button right away. Chrome can take several seconds
+    // to fire "onend", which made Stop look like it did nothing.
+    if (active === this) active = null
+    this.finish()
+
+    // If the browser is still holding the mic, force it off.
+    const r = this.r
+    setTimeout(() => {
+      try { r?.abort() } catch { /* already stopped */ }
+    }, 1200)
+  }
 }

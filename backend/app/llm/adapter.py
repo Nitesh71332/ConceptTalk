@@ -1,11 +1,12 @@
-
-"""The common interface every AI provider implements."""
+"""Common interface implemented by Demo and Gemini providers."""
 
 from abc import ABC, abstractmethod
 
 from ..schemas import (
     ConversationRequest,
     ConversationResponse,
+    ExplanationEvaluationRequest,
+    ExplanationEvaluationResponse,
     LessonResponse,
     QuestionRequest,
     QuestionResponse,
@@ -18,18 +19,22 @@ from ..schemas import (
 
 
 class ProviderError(Exception):
-    """A problem with the AI service. The session is kept."""
+    """A problem with an AI provider. The session should be preserved."""
+
+
+class TransientProviderError(ProviderError):
+    """A temporary provider problem, such as a timeout or rate limit."""
 
 
 class UnsupportedTopic(ProviderError):
-    """Demo mode only knows a few preset topics."""
+    """Demo mode does not contain the requested topic."""
 
 
 class LLMProvider(ABC):
-    """Common contract implemented by every provider."""
+    """Contract shared by all ConceptTalk providers."""
 
     name: str
-    source: str  # "demo" or "ai"
+    source: str
 
     @abstractmethod
     def lesson(self, req: TopicRequest) -> LessonResponse:
@@ -50,3 +55,16 @@ class LLMProvider(ABC):
     @abstractmethod
     def converse(self, req: ConversationRequest) -> ConversationResponse:
         ...
+
+    def evaluate_explanation(
+        self,
+        req: ExplanationEvaluationRequest,
+    ) -> ExplanationEvaluationResponse:
+        """Evaluate whether the student is ready for the assessment.
+
+        Providers should override this method. The default implementation
+        fails clearly rather than silently pretending an evaluation occurred.
+        """
+        raise ProviderError(
+            "Explanation evaluation is not implemented by this provider yet."
+        )
